@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Wedding Invitation | Emma & James</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff6ef;
+            font-family: 'Inter', sans-serif;
+            color: #4a3727;
+            line-height: 1.5;
+        }
+
+        /* Main container – sections will stack naturally */
+        .invitation {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fffdf9;
+            box-shadow: 0 0 40px rgba(0,0,0,0.05);
+        }
+
+        /* Hero Section – full width, no scroll animation on hero */
+        .hero-image {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            min-height: 550px;
+            background: url('https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-overlay {
+            background: rgba(255, 220, 190, 0.3);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-text {
+            text-align: center;
+            background: rgba(255, 248, 240, 0.9);
+            padding: 1.8rem 2.5rem;
+            border-radius: 1.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: #d98c5f;
+        }
+
+        .hero-text p {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #b47c54;
+            margin-top: 0.4rem;
+        }
+
+        .hero-upload {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Scroll Sections – will appear one after another */
+        .scroll-section {
+            padding: 3rem 2rem;
+            border-bottom: 1px solid #ffe0ce;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scroll-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: #d98c5f;
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        /* Special Large Photo Section */
+        .special-section {
+            background: #fffaf5;
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .special-section:hover {
+            transform: scale(1.01);
+        }
+
+        .large-photo {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+        }
+
+        .special-message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: #d98c5f;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .gallery-card {
+            background: #fffaf5;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .caption-area {
+            padding: 0.8rem;
+        }
+
+        .caption-text {
+            width: 100%;
+            border: 1px solid #ffe0ce;
+            border-radius: 1rem;
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            color: #4a3727;
+            resize: vertical;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.5rem;
+        }
+
+        .remove-btn {
+            background: none;
+            border: 1px solid #ffe0ce;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            cursor: pointer;
+            color: #b47c54;
+        }
+
+        .image-upload-area {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Two column layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 750px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .hero-image {
+                height: 70vh;
+            }
+            .special-message {
+                font-size: 1.2rem;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #d98c5f;
+            margin-bottom: 0.4rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ffe0ce;
+            border-radius: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            background: #fffcf8;
+        }
+
+        button {
+            background: #ffe0ce;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button.primary {
+            background: #d98c5f;
+            color: white;
+        }
+
+        button.primary:hover {
+            background: #c2774a;
+            transform: translateY(-2px);
+        }
+
+        .music-list, .wishes-list {
+            background: #fffaf5;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .song-item, .wish-item {
+            background: white;
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ffe0ce;
+        }
+
+        .map-container {
+            background: #ffe8dc;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        iframe {
+            width: 100%;
+            height: 280px;
+            border: 0;
+        }
+
+        .countdown {
+            text-align: center;
+            background: #fffaf5;
+            padding: 1.2rem;
+            border-radius: 2rem;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .timer-block {
+            background: #ffe8dc;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            min-width: 60px;
+        }
+
+        .timer-number {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #d98c5f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.7rem;
+            color: #b47c54;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            z-index: 1000;
+            border: 1px solid #ffe0ce;
+        }
+
+        .music-player button {
+            background: #d98c5f;
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+        }
+
+        .music-label {
+            font-size: 0.7rem;
+            background: #ffe8dc;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="invitation">
+    <!-- Hero Image -->
+    <div class="hero-image" id="heroImageContainer">
+        <div class="hero-overlay">
+            <div class="hero-text">
+                <h1 id="coupleNamesDisplay">Emma & James</h1>
+                <p>are getting married</p>
+            </div>
+        </div>
+        <div class="hero-upload" id="heroUploadBtn">Change Main Photo</div>
+        <input type="file" id="heroImageInput" accept="image/*" style="display: none;">
+    </div>
+
+    <!-- Welcome Message (scroll section) -->
+    <div class="scroll-section">
+        <div class="section-title">A Love Story</div>
+        <div class="form-group" style="max-width: 800px; margin: 0 auto;">
+            <textarea id="welcomeText" rows="3" style="text-align: center; font-size: 0.95rem;">We invite you to celebrate our love. Join us as we begin this new chapter surrounded by those we cherish.</textarea>
+        </div>
+    </div>
+
+    <!-- Special Large Photo Section (scroll section) -->
+    <div class="scroll-section">
+        <div class="special-section">
+            <img id="specialPhoto" class="large-photo" src="https://images.pexels.com/photos/2253875/pexels-photo-2253875.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Special moment">
+            <div class="special-message">
+                Dear friends, we wish to recreate this moment and would be overjoyed to have you with us.
+            </div>
+            <div class="image-upload-area" style="margin-top: 1rem;">
+                <button id="changeSpecialPhotoBtn" class="primary">Change This Photo</button>
+                <input type="file" id="specialPhotoInput" accept="image/*" style="display: none;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Section 1 (scroll section) -->
+    <div class="scroll-section">
+        <div class="section-title">Moments Together</div>
+        <div class="image-upload-area">
+            <button id="addGalleryBtn" class="primary">+ Add Photo</button>
+            <input type="file" id="galleryInput" accept="image/*" multiple style="display: none;">
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+
+    <!-- Extra Gallery Section 2 (scroll section) -->
+    <div class="scroll-section">
+        <div class="section-title">Cherished Memories</div>
+        <div class="image-upload-area">
+            <button id="addExtraGalleryBtn" class="primary">+ Add Extra Photo</button>
+            <input type="file" id="extraGalleryInput" accept="image/*" multiple style="display: none;">
+        </div>
+        <div id="extraGalleryGrid" class="gallery-grid"></div>
+    </div>
+
+    <!-- Wedding Details + Countdown (scroll section) -->
+    <div class="scroll-section">
+        <div class="section-title">The Celebration</div>
+        <div class="two-col">
+            <div>
+                <div class="form-group"><label>Bride</label><input type="text" id="brideName" value="Emma"></div>
+                <div class="form-group"><label>Groom</label><input type="text" id="groomName" value="James"></div>
+                <div class="form-group"><label>Date</label><input type="date" id="weddingDate" value="2026-07-18"></div>
+                <div class="form-group"><label>Time</label><input type="text" id="weddingTime" value="4:00 PM"></div>
+                <div class="form-group"><label>Venue</label><input type="text" id="venueNote" value="Willow Grove Estate"></div>
+            </div>
+            <div class="countdown">
+                <h3>Days Until We Say I Do</h3>
+                <div class="timer" id="timer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Request (scroll section) -->
+    <div class="scroll-section">
+        <div class="section-title">Music & Memories</div>
+        <div class="two-col">
+            <div>
+                <div class="form-group"><label>Your song suggestion</label><input type="text" id="songInput" placeholder="Song title & artist"></div>
+                <button id="addSongBtn" class="primary">Add Song</button>
+                <div id="songAlert" style="display: none; background:#ffe0ce; margin-top:0.5rem; padding:0.5rem; border-radius:2rem;"></div>
+            </div>
+            <div><label>Guest Playlist</label><div id="musicListContainer" class="music-list"></div></div>
+        </div>
+    </div>
+
+    <!-- Wishes Section (scroll section) -->
+    <div class="scroll-section">
+        <div class="section-title">Wishes & Blessings</div>
+        <div class="form-group"><textarea id="wishInput" rows="2" placeholder="Write your warm wishes..."></textarea></div>
+        <button id="addWishBtn" class="primary">Leave Wish</button>
+        <div id="wishesList" class="wishes-list"></div>
+    </div>
+
+    <!-- Map (scroll section) -->
+    <div class="scroll-section">
+        <div class="section-title">Getting There</div>
+        <div class="form-group"><label>Address</label><input type="text" id="addressInput" value="123 Oak Lane, Sonoma, CA 95476"></div>
+        <div class="map-container"><div id="mapFrame"></div></div>
+        <button id="updateMapBtn" class="primary">Update Map</button>
+    </div>
+
+    <!-- RSVP (scroll section) -->
+    <div class="scroll-section">
+        <div class="section-title">Will You Join Us?</div>
+        <div class="two-col">
+            <div class="form-group"><label>Your name</label><input type="text" id="guestName"></div>
+            <div class="form-group"><label>Attending</label><select id="attendingSelect"><option value="yes">Yes, happily</option><option value="no">Sadly, no</option></select></div>
+        </div>
+        <div class="form-group"><label>Message</label><textarea rows="2" id="rsvpMessage"></textarea></div>
+        <button id="rsvpBtn" class="primary">Send RSVP</button>
+        <div id="rsvpFeedback" style="display: none; margin-top: 1rem; background:#ffe0ce; padding:0.5rem; border-radius:2rem;"></div>
+    </div>
+
+    <footer>With love — we can't wait to celebrate with you</footer>
+</div>
+
+<!-- Music Player with Upload -->
+<div class="music-player">
+    <button id="playPauseBtn">⏸</button>
+    <label class="music-label" id="musicUploadLabel">Change Music</label>
+    <input type="file" id="musicUpload" accept="audio/*" style="display: none;">
+    <audio id="bgMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+</div>
+
+<script>
+    // Scroll animation: sections appear one after another
+    const sections = document.querySelectorAll('.scroll-section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                // keep visible after first appearance
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    sections.forEach(section => observer.observe(section));
+
+    // Hero image change
+    let heroImageUrl = "https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=1600";
+    document.getElementById('heroUploadBtn').addEventListener('click', () => document.getElementById('heroImageInput').click());
+    document.getElementById('heroImageInput').addEventListener('change', (e) => {
+        if(e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = ev => { heroImageUrl = ev.target.result; document.querySelector('.hero-image').style.backgroundImage = `url('${heroImageUrl}')`; saveAll(); };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
+
+    // Special large photo change
+    let specialPhotoUrl = "https://images.pexels.com/photos/2253875/pexels-photo-2253875.jpeg?auto=compress&cs=tinysrgb&w=800";
+    document.getElementById('changeSpecialPhotoBtn').addEventListener('click', () => document.getElementById('specialPhotoInput').click());
+    document.getElementById('specialPhotoInput').addEventListener('change', (e) => {
+        if(e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = ev => { specialPhotoUrl = ev.target.result; document.getElementById('specialPhoto').src = specialPhotoUrl; saveAll(); };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
+
+    // Gallery 1 with captions
+    let gallery = [];
+    function renderGallery() {
+        const grid = document.getElementById('galleryGrid');
+        grid.innerHTML = gallery.map((item, i) => `
+            <div class="gallery-card">
+                <img src="${item.src}">
+                <div class="caption-area">
+                    <textarea class="caption-text" data-gallery-idx="${i}" placeholder="Add a caption...">${escapeHtml(item.caption || '')}</textarea>
+                    <div class="card-actions"><button class="remove-btn remove-gallery" data-idx="${i}">Remove</button></div>
+                </div>
+            </div>
+        `).join('');
+        document.querySelectorAll('.caption-text').forEach(ta => {
+            ta.addEventListener('input', (e) => { const idx = parseInt(ta.dataset.galleryIdx); if (!isNaN(idx)) gallery[idx].caption = ta.value; saveAll(); });
+        });
+        document.querySelectorAll('.remove-gallery').forEach(btn => btn.addEventListener('click', () => { gallery.splice(parseInt(btn.dataset.idx),1); renderGallery(); saveAll(); }));
+    }
+    document.getElementById('addGalleryBtn').addEventListener('click', () => document.getElementById('galleryInput').click());
+    document.getElementById('galleryInput').addEventListener('change', (e) => { Array.from(e.target.files).forEach(f => { if(f.type.startsWith('image/')){ const r=new FileReader(); r.onload=ev=>{ gallery.push({ src: ev.target.result, caption: '' }); renderGallery(); saveAll(); }; r.readAsDataURL(f); } }); });
+
+    // Extra Gallery 2 with captions
+    let extraGallery = [];
+    function renderExtraGallery() {
+        const grid = document.getElementById('extraGalleryGrid');
+        grid.innerHTML = extraGallery.map((item, i) => `
+            <div class="gallery-card">
+                <img src="${item.src}">
+                <div class="caption-area">
+                    <textarea class="extra-caption-text" data-extra-idx="${i}" placeholder="Add a caption...">${escapeHtml(item.caption || '')}</textarea>
+                    <div class="card-actions"><button class="remove-btn remove-extra" data-idx="${i}">Remove</button></div>
+                </div>
+            </div>
+        `).join('');
+        document.querySelectorAll('.extra-caption-text').forEach(ta => {
+            ta.addEventListener('input', (e) => { const idx = parseInt(ta.dataset.extraIdx); if (!isNaN(idx)) extraGallery[idx].caption = ta.value; saveAll(); });
+        });
+        document.querySelectorAll('.remove-extra').forEach(btn => btn.addEventListener('click', () => { extraGallery.splice(parseInt(btn.dataset.idx),1); renderExtraGallery(); saveAll(); }));
+    }
+    document.getElementById('addExtraGalleryBtn').addEventListener('click', () => document.getElementById('extraGalleryInput').click());
+    document.getElementById('extraGalleryInput').addEventListener('change', (e) => { Array.from(e.target.files).forEach(f => { if(f.type.startsWith('image/')){ const r=new FileReader(); r.onload=ev=>{ extraGallery.push({ src: ev.target.result, caption: '' }); renderExtraGallery(); saveAll(); }; r.readAsDataURL(f); } }); });
+
+    // Music list
+    let songs = ["Perfect - Ed Sheeran", "Can't Help Falling in Love - Elvis"];
+    function renderMusic() {
+        const container = document.getElementById('musicListContainer');
+        container.innerHTML = songs.map(s => `<div class="song-item"><span>${escapeHtml(s)}</span><button class="remove-song" data-song="${escapeHtml(s)}">✕</button></div>`).join('');
+        document.querySelectorAll('.remove-song').forEach(btn => btn.addEventListener('click', () => { songs = songs.filter(s => s !== btn.getAttribute('data-song')); renderMusic(); saveAll(); }));
+    }
+    document.getElementById('addSongBtn').addEventListener('click', () => { const ns = document.getElementById('songInput').value.trim(); if(!ns)return; if(songs.some(s=>s.toLowerCase()===ns.toLowerCase())){ const a=document.getElementById('songAlert'); a.innerText="Song already in list"; a.style.display="block"; setTimeout(()=>a.style.display="none",2500); return; } songs.push(ns); renderMusic(); document.getElementById('songInput').value=""; saveAll(); });
+
+    // Wishes
+    let wishes = [];
+    function renderWishes() { document.getElementById('wishesList').innerHTML = wishes.map(w => `<div class="wish-item">${escapeHtml(w)}</div>`).join(''); }
+    document.getElementById('addWishBtn').addEventListener('click', () => { const w = document.getElementById('wishInput').value.trim(); if(w){ wishes.push(w); renderWishes(); document.getElementById('wishInput').value=""; saveAll(); } });
+
+    // Map
+    function updateMap(){ const addr=document.getElementById('addressInput').value; document.getElementById('mapFrame').innerHTML=`<iframe src="https://maps.google.com/maps?q=${encodeURIComponent(addr)}&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>`; }
+    document.getElementById('updateMapBtn').addEventListener('click',updateMap); updateMap();
+
+    // Countdown
+    function updateCountdown() {
+        const date = document.getElementById('weddingDate').value;
+        const target = new Date(date + 'T16:00:00');
+        const diff = target - new Date();
+        if(diff<=0){ document.getElementById('timer').innerHTML='<div class="timer-block">Today is the day</div>'; return; }
+        const d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000), m=Math.floor((diff%3600000)/60000);
+        document.getElementById('timer').innerHTML = `<div class="timer-block"><span class="timer-number">${d}</span><span>days</span></div><div class="timer-block"><span class="timer-number">${h}</span><span>hrs</span></div><div class="timer-block"><span class="timer-number">${m}</span><span>min</span></div>`;
+    }
+    document.getElementById('weddingDate').addEventListener('change',updateCountdown); setInterval(updateCountdown,60000); updateCountdown();
+
+    // RSVP
+    document.getElementById('rsvpBtn').addEventListener('click',()=>{ const n=document.getElementById('guestName').value.trim(); if(!n)return; const fb=document.getElementById('rsvpFeedback'); fb.innerText=`Thank you ${n}! We look forward to celebrating with you.`; fb.style.display='block'; setTimeout(()=>fb.style.display='none',4000); });
+
+    // Music Player
+    const audio = document.getElementById('bgMusic'); const playBtn = document.getElementById('playPauseBtn'); let playing=true;
+    audio.volume=0.3; audio.play().catch(()=>{});
+    playBtn.addEventListener('click',()=>{ if(playing){ audio.pause(); playBtn.innerText='▶'; }else{ audio.play(); playBtn.innerText='⏸'; } playing=!playing; });
+    document.getElementById('musicUploadLabel').addEventListener('click', () => document.getElementById('musicUpload').click());
+    document.getElementById('musicUpload').addEventListener('change', (e) => {
+        if(e.target.files[0]) { const url = URL.createObjectURL(e.target.files[0]); audio.src = url; audio.play(); playing=true; playBtn.innerText='⏸'; }
+    });
+
+    // Couple names
+    function updateCouple(){ document.getElementById('coupleNamesDisplay').innerText = `${document.getElementById('brideName').value} & ${document.getElementById('groomName').value}`; }
+    document.getElementById('brideName').addEventListener('input',updateCouple);
+    document.getElementById('groomName').addEventListener('input',updateCouple);
+    updateCouple();
+
+    // Save/Load
+    function saveAll() {
+        localStorage.setItem('weddingScrollData', JSON.stringify({
+            heroImageUrl, specialPhotoUrl, gallery, extraGallery, songs, wishes,
+            bride:document.getElementById('brideName').value,
+            groom:document.getElementById('groomName').value,
+            weddingDate:document.getElementById('weddingDate').value,
+            weddingTime:document.getElementById('weddingTime').value,
+            venue:document.getElementById('venueNote').value,
+            address:document.getElementById('addressInput').value,
+            welcomeText:document.getElementById('welcomeText').value
+        }));
+    }
+    function loadAll() {
+        const d = localStorage.getItem('weddingScrollData');
+        if(d){
+            const p = JSON.parse(d);
+            if(p.heroImageUrl) { heroImageUrl = p.heroImageUrl; document.querySelector('.hero-image').style.backgroundImage = `url('${heroImageUrl}')`; }
+            if(p.specialPhotoUrl) { specialPhotoUrl = p.specialPhotoUrl; document.getElementById('specialPhoto').src = specialPhotoUrl; }
+            gallery = p.gallery || [];
+            extraGallery = p.extraGallery || [];
+            songs = p.songs || ["Perfect - Ed Sheeran", "Can't Help Falling in Love - Elvis"];
+            wishes = p.wishes || [];
+            document.getElementById('brideName').value = p.bride || "Emma";
+            document.getElementById('groomName').value = p.groom || "James";
+            document.getElementById('weddingDate').value = p.weddingDate || "2026-07-18";
+            document.getElementById('weddingTime').value = p.weddingTime || "4:00 PM";
+            document.getElementById('venueNote').value = p.venue || "Willow Grove Estate";
+            document.getElementById('addressInput').value = p.address || "123 Oak Lane, Sonoma, CA 95476";
+            document.getElementById('welcomeText').value = p.welcomeText || "We invite you to celebrate our love. Join us as we begin this new chapter surrounded by those we cherish.";
+            renderGallery(); renderExtraGallery(); renderMusic(); renderWishes(); updateMap(); updateCouple(); updateCountdown();
+        } else {
+            gallery = [{ src: "https://images.pexels.com/photos/2253871/pexels-photo-2253871.jpeg?auto=compress&cs=tinysrgb&w=400", caption: "Our first adventure" }];
+            extraGallery = [{ src: "https://images.pexels.com/photos/2253820/pexels-photo-2253820.jpeg?auto=compress&cs=tinysrgb&w=400", caption: "Happiest day" }];
+            renderGallery(); renderExtraGallery(); renderMusic(); renderWishes();
+        }
+    }
+    function escapeHtml(s){ if(!s)return ''; return s.replace(/[&<>]/g, function(m){ if(m==='&')return '&amp;'; if(m==='<')return '&lt;'; if(m==='>')return '&gt;'; return m;}); }
+    loadAll();
+    window.addEventListener('beforeunload', saveAll);
+</script>
+</body>
+</html>
